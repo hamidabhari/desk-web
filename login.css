@@ -4,3 +4,39 @@
 
 .login-logo{display:block;width:180px;height:180px;max-width:100%;object-fit:contain;margin:-12px auto 8px}main{box-shadow:0 14px 45px #4b237c0a}h1{margin:0 0 24px;color:#4b237c}button:hover{background:#633995}input{background:#fdfbff}input:focus{border-color:#9871c8}#error{color:#ac3d62}button:disabled:hover{background:#4b237c}
 body{font-family:Arial,Helvetica,Vazirmatn,sans-serif}main{border-radius:4px;border-top:8px solid #9871c8;padding:30px;width:min(390px,calc(100% - 36px))}h1{font-size:27px;font-weight:750;letter-spacing:-.6px;margin:0 0 10px}.login-subtitle{text-align:center;color:#776187;font-size:13px;margin:0 0 28px;line-height:1.6}.login-logo{width:190px;height:190px;margin:-12px auto 2px}button{border-radius:4px;font-weight:600}input{border-radius:4px}
+
+/* A lightweight vector carriage, with the boarding pass floating in front. */
+#login{position:relative;width:min(560px,calc(100% - 32px));min-height:710px;margin:24px auto;padding:0;border:0;background:none;box-shadow:none;display:grid;place-items:center}
+.train{position:absolute;inset:0;border:2px solid #d9cbe7;border-radius:48px 48px 12px 12px;background:#f4eff9;overflow:hidden;box-shadow:0 22px 70px #4b237c12}
+.train-sign{height:64px;display:flex;justify-content:center;align-items:center;gap:14px;background:#4b237c;color:#fff;font-size:11px;letter-spacing:3px}.train-sign i{width:6px;height:6px;background:#d3b8ee;border-radius:50%}
+.doorway{position:absolute;inset:64px 14px 36px;overflow:hidden;border:3px solid #78539d;border-radius:26px 26px 0 0;background:radial-gradient(ellipse at center,#9871c8,#30223f)}
+.door{position:absolute;top:0;bottom:0;width:50%;transition:transform 1.15s cubic-bezier(.65,0,.25,1);will-change:transform}.door-left{left:0}.door-right{right:0}.door svg{height:100%;width:100%;display:block}
+.threshold{position:absolute;bottom:0;left:0;right:0;height:36px;display:grid;place-items:center;font-size:9px;letter-spacing:4px;color:#78539d;background:#faf8fd;border-top:3px solid #9871c8}
+.boarding-card{position:relative;z-index:1;width:min(330px,calc(100% - 48px));margin-top:110px;padding:24px;background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:18px;box-shadow:0 12px 40px #30223f20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:opacity .4s,transform .8s}
+.login-logo{width:100px;height:100px;margin:-4px auto 8px;border-radius:50%}h1{font-size:25px}.login-subtitle{font-size:12px;margin-bottom:20px}#error{margin:8px 0;min-height:15px}button{margin-top:8px;border-radius:9px}input{border-radius:9px}
+.gates-opening .door-left{transform:translateX(-102%)}.gates-opening .door-right{transform:translateX(102%)}.gates-opening .boarding-card{transform:translateY(-6px)}
+@media(max-width:600px){#login{min-height:min(710px,calc(100svh - 32px));margin:16px auto}.boarding-card{margin-top:64px;padding:22px}.train{border-radius:36px 36px 12px 12px}}
+@media(prefers-reduced-motion:reduce){.door,.boarding-card{transition:none}}
+
+/* Transparent boarding controls keep the carriage doors in view. */
+.boarding-card{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.glass-roundel{width:140px;height:110px;border-radius:0;background:transparent;display:grid;place-items:center}
+.glass-roundel svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px #4b237c12)}
+#password,#submit{background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 1px #ffffff80,0 6px 18px #4b237c12;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#3c1d62}
+#submit{background:rgba(75,35,124,.22);font-weight:700}#submit:hover{background:rgba(75,35,124,.32)}#submit:disabled:hover{background:rgba(75,35,124,.22)}
+.threshold{font-weight:800}.login-subtitle{color:#533b6b}
+
+/* Align the boarding controls with the geometry of the doors. */
+#login{--door-top:18px;--door-bottom:36px;--door-height:calc(100% - var(--door-top) - var(--door-bottom) - 6px)}
+.doorway{top:var(--door-top)}
+.boarding-card{position:absolute;inset:0;width:100%;margin:0;padding:0;display:block}
+.glass-roundel{position:absolute;top:calc(21% - 28px);left:50%;transform:translateX(-50%);width:114px;height:114px;border-radius:50%;background:rgba(255,255,255,.91);border:1px solid white;padding:4px}
+.boarding-card h1{position:absolute;top:calc(var(--door-top) + 3px + var(--door-height)*.484375);left:0;width:100%;transform:translateY(-50%);margin:0;color:#fff;font-size:25px;line-height:1.1;letter-spacing:-.5px}
+.login-subtitle{position:absolute;top:calc(var(--door-top) + 3px + var(--door-height)*.535);left:12px;right:12px;margin:0;font-size:12px;line-height:1.4;color:#533b6b}
+#form{position:absolute;top:calc(var(--door-top) + 3px + var(--door-height)*.625);left:50%;transform:translate(-50%,-25px);width:min(280px,calc(100% - 88px))}
+#form label{position:absolute;bottom:100%;margin-bottom:7px}#password{height:50px;background:rgba(255,255,255,.28)}#error{margin:8px 0;min-height:18px}#submit{margin-top:8px;height:46px}
+.gates-opening .boarding-card{transform:none}
+@media(max-width:600px){.boarding-card{margin:0;padding:0}.boarding-card h1{font-size:24px}.login-subtitle{font-size:11px}}
+
+/* Move the handles and password controls down together. */
+#form{top:calc(var(--door-top) + 3px + var(--door-height)*.675)}
